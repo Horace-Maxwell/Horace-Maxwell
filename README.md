@@ -64,6 +64,17 @@
 
 <table width="100%">
 <tr>
+<td colspan="2" width="980" align="center" valign="top">
+
+#### 📰 [FactPack](https://github.com/Horace-Maxwell/factpack)
+每晚读约400信源 · 个人新闻早报<br/>
+<img src="https://img.shields.io/github/stars/Horace-Maxwell/factpack?style=flat-square&logo=github&color=f0b429&labelColor=1a1b27" />
+<img src="https://img.shields.io/github/forks/Horace-Maxwell/factpack?style=flat-square&logo=git&logoColor=white&color=8b5cf6&labelColor=1a1b27" />
+<img src="https://img.shields.io/github/languages/top/Horace-Maxwell/factpack?style=flat-square&color=38bdf8&labelColor=1a1b27" />
+
+</td>
+</tr>
+<tr>
 <td width="490" align="center" valign="top">
 
 #### 🖥️ [Horosa · macOS](https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-MacOS)
