@@ -1,0 +1,38 @@
+{
+ "_note": "Strings agreed for this README drawn into the SVGs (header option E: the name only; default stats titles). Numbers come from stats.json, releases.json and languages.json. The README carries the group headings and project lines from the same file.",
+ "header": {
+  "name": "Horace Dong"
+ },
+ "calendar": {
+  "label": "contributions in the last 12 months",
+  "date": "as of 2026-11-30"
+ },
+ "stats": {
+  "made_title": "Codebase",
+  "made_note": "Lean 4 · third by code size",
+  "languages": [
+   "JavaScript",
+   "Python",
+   "Lean 4"
+  ],
+  "shipped_title": "2026 totals",
+  "shipped": [
+   [
+    "releases"
+   ],
+   [
+    "installer downloads",
+    "(one file per install)"
+   ],
+   [
+    "stars"
+   ]
+  ]
+ },
+ "alt": {
+  "name": "Horace Dong. 1,830 contributions in the last 12 months, as of 2026-11-30.",
+  "calendar": "Contribution calendar by day, DEC 2025 to NOV 2026.",
+  "made": "Codebase: JavaScript 33%, Python 20%, Lean 4 13%. Lean 4 · third by code size.",
+  "shipped": "2026 totals: 385 releases, 46k+ installer downloads (one file per install), 1.8k stars."
+ }
+}
