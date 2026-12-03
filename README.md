@@ -12,8 +12,8 @@
 <tr><th colspan="2" align="left">Agent tools</th></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/horosa-skill"><img src="./assets/thumb-horosa-skill.jpg" width="128" alt="horosa-skill output: a chart wheel and a Zi Wei chart"></a></td>
 <td><a href="https://github.com/Horace-Maxwell/horosa-skill"><b>horosa-skill</b></a><br>Offline MCP and CLI for 119 astrology and metaphysics techniques; 8,199 tests.<br><sub>542★ · 13.0k downloads · 82 releases</sub></td></tr>
-<tr><td width="128"><a href="https://github.com/Horace-Maxwell/UI-Evaluator"><img src="./assets/thumb-ui-evaluator.jpg" width="128" alt="A UI-Evaluator audit with numbered red boxes"></a></td>
-<td><a href="https://github.com/Horace-Maxwell/UI-Evaluator"><b>UI-Evaluator</b></a><br>Audits and fixes web pages in a real browser against 8 checkable gates.</td></tr>
+<tr><td width="128"><a href="https://github.com/Horace-Maxwell/UI-Studio"><img src="./assets/thumb-ui-evaluator.jpg" width="128" alt="A UI-Studio audit with numbered red boxes"></a></td>
+<td><a href="https://github.com/Horace-Maxwell/UI-Studio"><b>UI-Studio</b></a><br>The whole UI and UX process for coding agents, with checks you can verify.</td></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/factpack"><img src="./assets/thumb-factpack.jpg" width="128" alt="FactPack's morning brief"></a></td>
 <td><a href="https://github.com/Horace-Maxwell/factpack"><b>FactPack</b></a><br>Self-hosted agent that reads about 400 sources overnight and sends one sourced brief a day, under US$1.<br><sub>v0.1.0 · <a href="https://pypi.org/project/factpack/">PyPI</a></sub></td></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/Harness_Engineering_Regression_Copilot"><img src="./assets/thumb-herc.jpg" width="128" alt="HERC: 92.8% → 100%, 920 instructions"></a></td>
