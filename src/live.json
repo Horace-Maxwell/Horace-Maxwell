@@ -2,23 +2,23 @@
  "ai_wiki_topics": 950,
  "downloads": {
   "Horosa-PhoneAPP-Mac": 42,
-  "Horosa-Web-App-comprehensively-improved-MacOS": 5681,
+  "Horosa-Web-App-comprehensively-improved-MacOS": 5678,
   "Horosa-Web-App-comprehensively-improved-Windows": 29087,
   "Moira_APP_MacOS_ARM": 238,
   "horosa-skill": 13801
  },
- "downloads_total": 48849,
+ "downloads_total": 48846,
  "releases": {
   "Easy-SillyTavern": 3,
   "Horosa-PhoneAPP-Mac": 1,
-  "Horosa-Web-App-comprehensively-improved-MacOS": 232,
+  "Horosa-Web-App-comprehensively-improved-MacOS": 231,
   "Horosa-Web-App-comprehensively-improved-Windows": 60,
   "Moira_APP_MacOS_ARM": 3,
   "UI-Studio": 9,
   "factpack": 6,
   "horosa-skill": 83
  },
- "releases_total": 397,
+ "releases_total": 396,
  "stars": {
   "AI-Wiki": 1,
   "Easy-SillyTavern": 13,
