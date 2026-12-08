@@ -1,0 +1,36 @@
+name: Refresh profile numbers
+
+on:
+  schedule:
+    - cron: "23 4 * * *"   # daily, 04:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch live numbers
+        env:
+          # PROFILE_TOKEN is optional: a read-only token that can see private repos adds them to the
+          # language totals. Without it the workflow's own token is used and counts public repos only.
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: python3 src/fetch.py
+      - name: Redraw images and README numbers
+        run: python3 src/render.py
+      - name: Commit if anything changed
+        run: |
+          git add -A README.md assets src
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Refresh profile numbers ($(date -u +%F))"
+          git push

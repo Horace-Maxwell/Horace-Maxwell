@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Pull the live inputs for the dashboard with the GitHub CLI.
+"""Pull every number the profile shows, live, with the GitHub CLI (and PyPI's JSON API).
 
 Writes, next to this file:
   data.json       contribution calendar (GraphQL, as returned)
-  languages.json  bytes per language summed over every owned, non-fork repo (totals only,
-                  no repo names, so private repos never leak into the public folder)
-  releases.json   publish timestamps of software releases per lane (public repos)
+  languages.json  bytes per language summed over owned, non-fork repos (totals only, no repo
+                  names, so a private repo never leaks into the public folder)
+  live.json       stars, release counts, installer downloads and versions
 
-Numbers that are agreed facts (stars, downloads, tests...) live in stats.json and are edited
-by hand; this script only refreshes what GitHub can tell us directly.
+Runs daily in .github/workflows/refresh.yml. With the workflow's own token it sees public repos
+only; a token in the PROFILE_TOKEN secret that can read private repos adds them to the language
+totals (nothing else changes). Locally it uses whatever `gh` is logged in as; set PUBLIC_ONLY=1
+to get exactly what the workflow sees.
 
-usage: python3 src/fetch.py [--cutoff 2026-12-01T04:00:00Z]
+usage: python3 src/fetch.py
 """
-import argparse, json, subprocess
+import json, os, re, subprocess, urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -20,15 +22,23 @@ HERE = Path(__file__).resolve().parent
 USER = "Horace-Maxwell"
 CAL_Q = ('{user(login:"%s"){contributionsCollection{contributionCalendar{totalContributions '
          'weeks{contributionDays{date contributionCount}}}}}}' % USER)
-# Release lanes (anything with a publish time counts, as in the FACTS.md snapshot). ai4math-results publishes paper archives for Zenodo, not software, so it is
-# not part of the "releases shipped" count (FACTS.md: 385).
-LANES = [
-    ("Horosa · macOS", ["Horosa-Web-App-comprehensively-improved-MacOS"]),
-    ("horosa-skill", ["horosa-skill"]),
-    ("Horosa · Windows", ["Horosa-Web-App-comprehensively-improved-Windows"]),
-    ("UI-Evaluator", ["UI-Evaluator"]),
-    ("others", ["Moira_APP_MacOS_ARM", "Easy-SillyTavern", "factpack", "Horosa-PhoneAPP-Mac"]),
-]
+
+# Releases shipped: every published release in a public repo, except paper archives
+# (ai4math-results publishes papers for Zenodo, not software).
+NOT_SOFTWARE = {"ai4math-results"}
+
+# Installer downloads, one file counted per install. Anything else (component archives that one
+# macOS install pulls ~8 of, wheels, update manifests, signatures, checksums, blockmaps) is left out.
+INSTALLERS = {
+    "Horosa-Web-App-comprehensively-improved-Windows": r"^Horosa-Setup-.*\.exe$",
+    "Horosa-Web-App-comprehensively-improved-MacOS": r"^Horosa-(Installer|Desktop)-.*\.(pkg|zip|dmg)$",
+    "horosa-skill": r"^horosa-runtime-(win32|darwin|linux)-.*\.(zip|tar\.gz)$",
+    "Moira_APP_MacOS_ARM": r"^Moira.*\.(dmg|exe|zip)$",
+    "Horosa-PhoneAPP-Mac": r"\.dmg$",
+}
+
+PYPI = ["factpack"]
+AI_WIKI = ("AI-Wiki", "docs/coverage.json")  # written topics = actual.bilingualTopics
 
 
 def gh(*args):
@@ -40,39 +50,59 @@ def lines(*args):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--cutoff", default=None, help="ignore releases published at or after this UTC time")
-    a = ap.parse_args()
-
     (HERE / "data.json").write_text(gh("graphql", "-f", f"query={CAL_Q}"))
 
-    # every owned repo the token can see; private ones only add to the totals
-    names = set(lines("--paginate", f"users/{USER}/repos?per_page=100&type=owner",
-                      "--jq", ".[] | select(.fork|not) | .name"))
-    try:
-        names |= set(lines("--paginate", "user/repos?per_page=100&affiliation=owner",
-                           "--jq", ".[] | select(.fork|not) | .name"))
-    except subprocess.CalledProcessError:
-        pass  # token without repo scope: public repos only
+    repos = json.loads(gh("--paginate", "--slurp", f"users/{USER}/repos?per_page=100&type=owner"))
+    repos = [r for page in repos for r in page if not r["fork"]]
+    public = sorted(r["name"] for r in repos)
+
+    # languages: public repos, plus private ones if the token can list them
+    names = set(public)
+    if os.environ.get("PUBLIC_ONLY") != "1":
+        try:
+            names |= set(lines("--paginate", "user/repos?per_page=100&affiliation=owner",
+                               "--jq", ".[] | select(.fork|not) | .name"))
+        except subprocess.CalledProcessError:
+            pass  # the workflow's own token cannot list a user's repos: public only
     tot = Counter()
     for n in sorted(names):
         tot.update(json.loads(gh(f"repos/{USER}/{n}/languages")))
+    scope = "public and private" if len(names) > len(public) else "public"
     (HERE / "languages.json").write_text(json.dumps(
-        {"scope": "all owned repos, public and private, forks excluded", "repos": len(names),
-         "bytes": dict(tot.most_common())}, indent=1))
+        {"scope": f"owned {scope} repos, forks excluded", "repos": len(names),
+         "bytes": dict(tot.most_common())}, indent=1) + "\n")
 
-    lanes = []
-    for label, repos in LANES:
-        stamps = []
-        for r in repos:
-            stamps += lines("--paginate", f"repos/{USER}/{r}/releases?per_page=100",
-                            "--jq", ".[] | select(.published_at != null) | .published_at")
-        if a.cutoff:
-            stamps = [s for s in stamps if s < a.cutoff]
-        lanes.append({"label": label, "repos": repos, "published": sorted(stamps)})
-    (HERE / "releases.json").write_text(json.dumps({"cutoff": a.cutoff, "lanes": lanes}, indent=1))
-    print("calendar, languages (%d repos), releases (%s)" % (
-        len(names), ", ".join(f"{l['label']} {len(l['published'])}" for l in lanes)))
+    stars = {r["name"]: r["stargazers_count"] for r in repos}
+    releases, downloads = {}, {}
+    for n in public:
+        rel = json.loads(gh("--paginate", "--slurp", f"repos/{USER}/{n}/releases?per_page=100"))
+        rel = [x for page in rel for x in page if x.get("published_at")]
+        if rel and n not in NOT_SOFTWARE:
+            releases[n] = len(rel)
+        if n in INSTALLERS:
+            pat = re.compile(INSTALLERS[n])
+            downloads[n] = sum(a["download_count"] for x in rel for a in x["assets"] if pat.search(a["name"]))
+
+    versions = {}
+    for p in PYPI:
+        with urllib.request.urlopen(f"https://pypi.org/pypi/{p}/json", timeout=30) as r:
+            versions[p] = json.load(r)["info"]["version"]
+
+    cov = json.loads(subprocess.run(
+        ["gh", "api", f"repos/{USER}/{AI_WIKI[0]}/contents/{AI_WIKI[1]}",
+         "-H", "Accept: application/vnd.github.raw"], capture_output=True, text=True, check=True).stdout)
+
+    live = {
+        "stars": stars, "stars_total": sum(stars.values()),
+        "releases": releases, "releases_total": sum(releases.values()),
+        "downloads": downloads, "downloads_total": sum(downloads.values()),
+        "versions": versions,
+        "ai_wiki_topics": cov["actual"]["bilingualTopics"],
+    }
+    (HERE / "live.json").write_text(json.dumps(live, indent=1, sort_keys=True) + "\n")
+    print(f"languages: {len(names)} {scope} repos; stars {live['stars_total']}; "
+          f"releases {live['releases_total']}; downloads {live['downloads_total']}; "
+          f"versions {versions}; AI Wiki topics {live['ai_wiki_topics']}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Render the compact profile's SVGs (dark + light) from data.json, languages.json, releases.json,
-stats.json and copy.json (the strings).
+"""Render the compact profile's SVGs (dark + light) from data.json, languages.json, live.json
+(all written by fetch.py) and copy.json (the strings), then refresh the numbers in README.md.
 
 Writes assets/<name>-dark.svg and assets/<name>-light.svg:
   name      the name, and the calendar's count under it (left half of the first row)
@@ -11,14 +11,18 @@ Writes assets/<name>-dark.svg and assets/<name>-light.svg:
 The first row and the stats row are each two images that sit side by side on a desktop and
 stack on a phone, so the text never shrinks below its drawn size there.
 Monochrome frame, one green accent. Pure standard library; no external fonts, images or scripts.
+
+README.md numbers sit between markers, e.g. <!--n:stars:horosa-skill-->615<!--/n-->; the four
+header images get fresh alt text and widths.
 usage: python3 src/render.py
 """
-import datetime as dt, json, math
+import datetime as dt, json, math, re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "assets"
-CUTOFF = "2026-11-30"  # agreed snapshot (FACTS.md); later days are dropped from the calendar
+README = HERE.parent / "README.md"
+PROSE = {"MDX", "Markdown"}  # article text (AI Wiki), not code: left out of the codebase bar
 ROW_H = 262            # height of both halves of the first row
 
 SANS = ('-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang SC", '
@@ -83,13 +87,31 @@ def text_w(s, size, mono=False, bold=False):
 # ---------------------------------------------------------------- isometric calendar
 
 def load_days():
+    """The calendar through yesterday: today is still being counted, so it is left out."""
     cal = json.loads((HERE / "data.json").read_text())["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    last = max(d["date"] for wk in cal["weeks"] for d in wk["contributionDays"])
     weeks = []
     for wk in cal["weeks"]:
-        days = [d for d in wk["contributionDays"] if d["date"] <= CUTOFF]
+        days = [d for d in wk["contributionDays"] if d["date"] < last]
         if days:
             weeks.append(days)
     return weeks
+
+
+def cal_facts(weeks):
+    days = [d for w in weeks for d in w]
+    first, last = (dt.date.fromisoformat(days[i]["date"]) for i in (0, -1))
+    return {"total": f'{sum(d["contributionCount"] for d in days):,}', "date": last.isoformat(),
+            "from": first.strftime("%b %Y").upper(), "to": last.strftime("%b %Y").upper()}
+
+
+def k1(n):
+    return str(n) if n < 1000 else f"{n / 1000:.1f}k"
+
+
+def totals():
+    return {"releases": f'{LIVE["releases_total"]:,}', "downloads": f'{LIVE["downloads_total"] // 1000}k+',
+            "stars": k1(LIVE["stars_total"])}
 
 
 def level(c):
@@ -184,7 +206,7 @@ def cal_svg(t, weeks):
     css = """
 .col{transform-box:fill-box;transform-origin:50% 100%;animation:rise .8s cubic-bezier(.2,.75,.25,1) both;}
 @keyframes rise{from{transform:scaleY(.02);opacity:0;}to{transform:none;opacity:1;}}"""
-    return svg(CAL_W, ROW_H, "".join(body), t, COPY["alt"]["calendar"], css)
+    return svg(CAL_W, ROW_H, "".join(body), t, ALT["cal"], css)
 
 
 # ---------------------------------------------------------------- name, and the calendar's count under it
@@ -211,24 +233,46 @@ NAME_H = 196  # shorter than the calendar; the README pins it to the top of the 
 def name_svg(t):
     W, H = NAME_W, NAME_H
     h, c = COPY["header"], COPY["calendar"]
-    number = STATS["contributions"]["total"]
+    number = CAL["total"]
     o = [f'<text x="0" y="62" class="tx" font-size="46" font-weight="700" letter-spacing="-1.1">{esc(h["name"])}</text>',
          f'<rect x="2" y="79" width="26" height="3" rx="1.5" class="ac"/>']
     num_w = text_w(number, 28, mono=True)
     o.append(f'<text x="0" y="{H - 46}" class="mono tx" font-size="28" font-weight="700" letter-spacing="-.6">{esc(number)}</text>')
     o.append(mini_ramp(t, num_w + 12, H - 50))
     o.append(f'<text x="1" y="{H - 25}" class="mu" font-size="13">{esc(c["label"])}</text>')
-    o.append(f'<text x="1" y="{H - 8}" class="mono fa" font-size="10.5">{esc(c["date"])}</text>')
-    return svg(W, H, "".join(o), t, COPY["alt"]["name"])
+    o.append(f'<text x="1" y="{H - 8}" class="mono fa" font-size="10.5">{esc(c["date"].format(**CAL))}</text>')
+    return svg(W, H, "".join(o), t, ALT["name"])
 
 
 # ---------------------------------------------------------------- stats, one line in two halves
 
-def lang_parts():
-    data = json.loads((HERE / "languages.json").read_text())["bytes"]
+def lang_parts(n_named=7):
+    """Code languages by share of bytes: the top n_named, then the rest as "other"."""
+    data = {k: v for k, v in json.loads((HERE / "languages.json").read_text())["bytes"].items() if k not in PROSE}
     total = sum(data.values())
-    named = STATS["languages_named"]
-    return [(n, data[n] / total) for n in named] + [("other", 1 - sum(data[n] for n in named) / total)]
+    ranked = sorted(data.items(), key=lambda kv: -kv[1])
+    named = [(n, b / total) for n, b in ranked[:n_named]]
+    return named + [("other", 1 - sum(p for _, p in named))]
+
+
+def lang_label(n):
+    return "Lean 4" if n == "Lean" else n
+
+
+def lang_shown():
+    """The top three, plus Lean 4 if it is not among them (it is the accent colour)."""
+    parts = [p for p in lang_parts() if p[0] != "other"]
+    shown = parts[:3] + [p for p in parts[3:] if p[0] == "Lean"]
+    return [(lang_label(n), f"{round(100 * p)}%") for n, p in shown]
+
+
+def lean_note():
+    order = [n for n, _ in lang_parts() if n != "other"]
+    if "Lean" not in order:
+        return ""
+    i = order.index("Lean")
+    ordinal = ["", "second", "third", "fourth", "fifth", "sixth", "seventh"][i] if i < 7 else ""
+    return "Lean 4 · largest by code size" if i == 0 else f"Lean 4 · {ordinal} by code size"
 
 
 STAT_H = 58
@@ -239,15 +283,19 @@ def made_svg(t):
     o = [f'<text x="0" y="13" class="mono mu" font-size="10.5" letter-spacing="1.6">{esc(s["made_title"].upper())}</text>']
     bx, bw, by = 0, 92, 27
     x = bx
-    for i, (n, p) in enumerate(lang_parts()):
-        col = t["accent"] if n == "Lean" else t["lang"][min(i if i < 2 else i - 1, len(t["lang"]) - 1)]
+    greys = [c for c in t["lang"] if c]
+    j = 0
+    for n, p in lang_parts():
+        if n == "Lean":
+            col = t["accent"]
+        else:
+            col, j = greys[min(j, len(greys) - 1)], j + 1
         w = bw * p
         o.append(f'<rect x="{f1(x)}" y="{by}" width="{f1(max(w - 1.2, .6))}" height="10" fill="{col}"/>')
         x += w
     tx = bx + bw + 12
     base = by + 9.5
-    share = dict(lang_parts())
-    shown = [(lab, f"{round(100 * share[lab.replace(' 4', '')])}%") for lab in s["languages"]]
+    shown = lang_shown()
     for i, (lab, pct) in enumerate(shown):
         lean = lab.startswith("Lean")
         cls = "ac" if lean else "tx"
@@ -259,10 +307,10 @@ def made_svg(t):
         if i < len(shown) - 1:
             o.append(f'<text x="{f1(tx + 6)}" y="{base}" class="fa" font-size="13">·</text>')
             tx += 17
-    if s.get("made_note"):
-        o.append(f'<text x="{bx}" y="{STAT_H - 4}" class="ac" font-size="10.5">{esc(s["made_note"])}</text>')
+    if lean_note():
+        o.append(f'<text x="{bx}" y="{STAT_H - 4}" class="ac" font-size="10.5">{esc(lean_note())}</text>')
     W = round(tx + 8)
-    return svg(W, STAT_H, "".join(o), t, COPY["alt"]["made"]), W
+    return svg(W, STAT_H, "".join(o), t, ALT["made"]), W
 
 
 def shipped_svg(t):
@@ -270,8 +318,8 @@ def shipped_svg(t):
     pad = 22
     o = [f'<line x1=".5" y1="4" x2=".5" y2="{STAT_H - 4}" stroke="{t["line"]}"/>',
          f'<text x="{pad}" y="13" class="mono mu" font-size="10.5" letter-spacing="1.6">{esc(s["shipped_title"].upper())}</text>']
-    rel = json.loads((HERE / "releases.json").read_text())["lanes"]
-    nums = [str(sum(len(l["published"]) for l in rel)), STATS["downloads"]["total"], STATS["stars"]["total"]]
+    tt = totals()
+    nums = [tt["releases"], tt["downloads"], tt["stars"]]
     x, y = pad, 37
     for i, (num, item) in enumerate(zip(nums, s["shipped"])):
         lab = item[0]
@@ -283,25 +331,70 @@ def shipped_svg(t):
             o.append(f'<text x="{f1(nx)}" y="{STAT_H - 4}" class="fa" font-size="10.5">{esc(item[1])}</text>')
         x += text_w(lab, 13) + 20
     W = round(x - 12)
-    return svg(W, STAT_H, "".join(o), t, COPY["alt"]["shipped"]), W
+    return svg(W, STAT_H, "".join(o), t, ALT["shipped"]), W
 
 
-STATS = json.loads((HERE / "stats.json").read_text())
+# ---------------------------------------------------------------- alt text, and the numbers in README.md
+
+def alts():
+    s, tt = COPY["stats"], totals()
+    made = ", ".join(f"{lab} {pct}" for lab, pct in lang_shown())
+    note = f" {lean_note()}." if lean_note() else ""
+    shipped = (f'{s["shipped_title"]}: {tt["releases"]} {s["shipped"][0][0]}, {tt["downloads"]} '
+               f'{s["shipped"][1][0]} {s["shipped"][1][1]}, {tt["stars"]} {s["shipped"][2][0]}.')
+    return {"name": f'{COPY["header"]["name"]}. {CAL["total"]} {COPY["calendar"]["label"]}, '
+                    f'{COPY["calendar"]["date"].format(**CAL)}.',
+            "cal": f'Contribution calendar by day, {CAL["from"]} to {CAL["to"]}.',
+            "made": f'{s["made_title"]}: {made}.{note}', "shipped": shipped}
+
+
+def number(key):
+    kind, _, arg = key.partition(":")
+    repos = arg.split("+")
+    if kind == "stars":
+        return f'{sum(LIVE["stars"][r] for r in repos):,}'
+    if kind == "dl":
+        return k1(sum(LIVE["downloads"][r] for r in repos))
+    if kind == "rel":
+        return f'{sum(LIVE["releases"][r] for r in repos):,}'
+    if kind == "ver":
+        return "v" + LIVE["versions"][arg]
+    if kind == "aiwiki":
+        return f'{LIVE["ai_wiki_topics"]:,}'
+    raise KeyError(key)
+
+
+def patch_readme(widths):
+    md = README.read_text()
+    md = re.sub(r"<!--n:([^>]+)-->.*?<!--/n-->", lambda m: f"<!--n:{m[1]}-->{number(m[1])}<!--/n-->", md)
+    for k in ("name", "cal", "made", "shipped"):
+        img = re.compile(r'(<img src="\./assets/%s-light\.svg"(?: width="\d+")?(?: align="top")?) alt="[^"]*"' % k)
+        md, n = img.subn(lambda m: f'{m[1]} alt="{esc(ALT[k])}"', md)
+        assert n == 1, k
+        if k in widths:
+            md = re.sub(r'(<img src="\./assets/%s-light\.svg") width="\d+"' % k, rf'\1 width="{widths[k]}"', md)
+    README.write_text(md)
+
+
+LIVE = json.loads((HERE / "live.json").read_text())
 COPY = json.loads((HERE / "copy.json").read_text())
+CAL, ALT = {}, {}
 
 
 def main():
     OUT.mkdir(exist_ok=True)
     weeks = load_days()
+    CAL.update(cal_facts(weeks))
+    ALT.update(alts())
     widths = {}
     for name, t in THEMES.items():
         (made, widths["made"]), (shipped, widths["shipped"]) = made_svg(t), shipped_svg(t)
         files = {"name": name_svg(t), "cal": cal_svg(t, weeks), "made": made, "shipped": shipped}
         for k, v in files.items():
             (OUT / f"{k}-{name}.svg").write_text(v)
-    tot = sum(d["contributionCount"] for w in weeks for d in w)
-    print(f"rendered {len(files) * 2} SVGs; calendar {len(weeks)} weeks, {tot} contributions through {CUTOFF}")
-    print("widths:", widths)
+    patch_readme(widths)
+    print(f"rendered {len(files) * 2} SVGs and README numbers; calendar {len(weeks)} weeks, "
+          f"{CAL['total']} contributions through {CAL['date']}; widths {widths}")
 
 
 if __name__ == "__main__":

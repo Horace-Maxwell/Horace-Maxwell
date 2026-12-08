@@ -1,0 +1,54 @@
+{
+ "ai_wiki_topics": 950,
+ "downloads": {
+  "Horosa-PhoneAPP-Mac": 42,
+  "Horosa-Web-App-comprehensively-improved-MacOS": 5681,
+  "Horosa-Web-App-comprehensively-improved-Windows": 29087,
+  "Moira_APP_MacOS_ARM": 238,
+  "horosa-skill": 13801
+ },
+ "downloads_total": 48849,
+ "releases": {
+  "Easy-SillyTavern": 3,
+  "Horosa-PhoneAPP-Mac": 1,
+  "Horosa-Web-App-comprehensively-improved-MacOS": 232,
+  "Horosa-Web-App-comprehensively-improved-Windows": 60,
+  "Moira_APP_MacOS_ARM": 3,
+  "UI-Studio": 9,
+  "factpack": 6,
+  "horosa-skill": 83
+ },
+ "releases_total": 397,
+ "stars": {
+  "AI-Wiki": 1,
+  "Easy-SillyTavern": 13,
+  "Harness_Engineering_Regression_Copilot": 82,
+  "Horace-Maxwell": 14,
+  "Horace-Maxwell.github.io": 0,
+  "Horosa-PhoneAPP-Mac": 16,
+  "Horosa-Web-App-comprehensively-improved-MacOS": 473,
+  "Horosa-Web-App-comprehensively-improved-Windows": 512,
+  "Horosa-Web-Server": 2,
+  "Moira_APP_MacOS_ARM": 94,
+  "Moira_Web": 0,
+  "UI-Studio": 1,
+  "ai-master-prompt": 3,
+  "ai4math-results": 1,
+  "divination-notes-prompt": 65,
+  "factpack": 96,
+  "fourth-love-encyclopedia": 36,
+  "horosa-public-service": 0,
+  "horosa-skill": 616,
+  "horosa-watch-site": 1,
+  "horosa.org": 1,
+  "logic-wiki": 0,
+  "receipts-70445": 0,
+  "research-wiki-compiler": 80,
+  "tartan-tickets": 0,
+  "vp-vnp-lean-independent-verification": 0
+ },
+ "stars_total": 2107,
+ "versions": {
+  "factpack": "0.3.1"
+ }
+}
