@@ -76,7 +76,7 @@ def main():
     releases, downloads = {}, {}
     for n in public:
         rel = json.loads(gh("--paginate", "--slurp", f"repos/{USER}/{n}/releases?per_page=100"))
-        rel = [x for page in rel for x in page if x.get("published_at")]
+        rel = [x for page in rel for x in page if x.get("published_at") and not x["draft"]]
         if rel and n not in NOT_SOFTWARE:
             releases[n] = len(rel)
         if n in INSTALLERS:
