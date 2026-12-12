@@ -30,8 +30,9 @@ NOT_SOFTWARE = {"ai4math-results"}
 # Installer downloads, one file counted per install. Anything else (component archives that one
 # macOS install pulls ~8 of, wheels, update manifests, signatures, checksums, blockmaps) is left out.
 INSTALLERS = {
-    "Horosa-Web-App-comprehensively-improved-Windows": r"^Horosa-Setup-.*\.exe$",
-    "Horosa-Web-App-comprehensively-improved-MacOS": r"^Horosa-(Installer|Desktop)-.*\.(pkg|zip|dmg)$",
+    "Horosa-Windows": r"^Horosa-Setup-.*\.exe$",
+    "Horosa-MacOS": r"^Horosa-(Installer|Desktop)-.*\.(pkg|zip|dmg)$",
+    "Horosa-Linux": r"^Horosa-Desktop-linux-.*\.(AppImage|deb)$",  # the runtime tarball is a component
     "horosa-skill": r"^horosa-runtime-(win32|darwin|linux)-.*\.(zip|tar\.gz)$",
     "Moira_APP_MacOS_ARM": r"^Moira.*\.(dmg|exe|zip)$",
     "Horosa-PhoneAPP-Mac": r"\.dmg$",
