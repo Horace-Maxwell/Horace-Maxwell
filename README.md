@@ -1,5 +1,5 @@
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg"><img src="./assets/name-light.svg" width="312" align="top" alt="Horace Dong. 2,498 contributions in the last 12 months, as of 2026-12-10."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg"><img src="./assets/name-light.svg" width="312" align="top" alt="Horace Dong. 2,531 contributions in the last 12 months, as of 2026-12-11."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cal-dark.svg"><img src="./assets/cal-light.svg" width="508" alt="Contribution calendar by day, DEC 2025 to DEC 2026."></picture>
 </p>
 
