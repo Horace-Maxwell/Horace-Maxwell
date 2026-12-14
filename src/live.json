@@ -1,14 +1,14 @@
 {
  "ai_wiki_topics": 1000,
  "downloads": {
-  "Horosa-Linux": 4,
-  "Horosa-MacOS": 5765,
+  "Horosa-Linux": 5,
+  "Horosa-MacOS": 5774,
   "Horosa-PhoneAPP-Mac": 42,
-  "Horosa-Windows": 30354,
-  "Moira_APP_MacOS_ARM": 241,
-  "horosa-skill": 15096
+  "Horosa-Windows": 30478,
+  "Moira_APP_MacOS_ARM": 242,
+  "horosa-skill": 15162
  },
- "downloads_total": 51502,
+ "downloads_total": 51703,
  "releases": {
   "Easy-SillyTavern": 4,
   "Horosa-Linux": 2,
@@ -16,14 +16,15 @@
   "Horosa-PhoneAPP-Mac": 1,
   "Horosa-Windows": 61,
   "Moira_APP_MacOS_ARM": 3,
+  "SillyTavern-Cardsmith": 5,
   "UI-Studio": 9,
   "factpack": 9,
   "horosa-skill": 84
  },
- "releases_total": 406,
+ "releases_total": 411,
  "stars": {
   "AI-Wiki": 1,
-  "Easy-SillyTavern": 14,
+  "Easy-SillyTavern": 15,
   "Harness_Engineering_Regression_Copilot": 83,
   "Horace-Maxwell": 14,
   "Horace-Maxwell.github.io": 0,
@@ -32,18 +33,18 @@
   "Horosa-MacOS": 505,
   "Horosa-PhoneAPP-Mac": 17,
   "Horosa-Web-Server": 2,
-  "Horosa-Windows": 542,
+  "Horosa-Windows": 553,
   "Moira_APP_MacOS_ARM": 94,
   "Moira_Web": 0,
   "SillyTavern-Cardsmith": 0,
   "UI-Studio": 3,
   "ai-master-prompt": 3,
   "ai4math-results": 1,
-  "divination-notes-prompt": 66,
-  "factpack": 160,
+  "divination-notes-prompt": 67,
+  "factpack": 176,
   "fourth-love-encyclopedia": 36,
   "horosa-public-service": 0,
-  "horosa-skill": 669,
+  "horosa-skill": 682,
   "horosa-watch-site": 1,
   "horosa.org": 1,
   "logic-wiki": 0,
@@ -52,7 +53,7 @@
   "tartan-tickets": 0,
   "vp-vnp-lean-independent-verification": 0
  },
- "stars_total": 2293,
+ "stars_total": 2335,
  "versions": {
   "factpack": "0.6.0"
  }
