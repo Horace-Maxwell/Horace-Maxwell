@@ -1,17 +1,17 @@
 {
  "ai_wiki_topics": 1000,
  "downloads": {
-  "Horosa-Linux": 17,
-  "Horosa-MacOS": 6218,
+  "Horosa-Linux": 8,
+  "Horosa-MacOS": 6238,
   "Horosa-PhoneAPP-Mac": 46,
-  "Horosa-Windows": 31860,
+  "Horosa-Windows": 32050,
   "Moira_APP_MacOS_ARM": 244,
-  "horosa-skill": 15853
+  "horosa-skill": 15968
  },
- "downloads_total": 54238,
+ "downloads_total": 54554,
  "releases": {
   "Easy-SillyTavern": 5,
-  "Horosa-Linux": 4,
+  "Horosa-Linux": 5,
   "Horosa-MacOS": 235,
   "Horosa-PhoneAPP-Mac": 1,
   "Horosa-Windows": 62,
@@ -21,7 +21,7 @@
   "factpack": 16,
   "horosa-skill": 86
  },
- "releases_total": 433,
+ "releases_total": 434,
  "stars": {
   "AI-Wiki": 1,
   "Easy-SillyTavern": 15,
@@ -33,7 +33,7 @@
   "Horosa-MacOS": 508,
   "Horosa-PhoneAPP-Mac": 17,
   "Horosa-Web-Server": 2,
-  "Horosa-Windows": 578,
+  "Horosa-Windows": 579,
   "Moira_APP_MacOS_ARM": 94,
   "Moira_Web": 0,
   "SillyTavern-Cardsmith": 0,
@@ -54,7 +54,7 @@
   "tartan-tickets": 0,
   "vp-vnp-lean-independent-verification": 0
  },
- "stars_total": 2513,
+ "stars_total": 2514,
  "versions": {
   "factpack": "0.10.0"
  }
