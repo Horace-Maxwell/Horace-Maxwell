@@ -2,13 +2,13 @@
  "ai_wiki_topics": 1000,
  "downloads": {
   "Horosa-Linux": 11,
-  "Horosa-MacOS": 6258,
+  "Horosa-MacOS": 6269,
   "Horosa-PhoneAPP-Mac": 46,
-  "Horosa-Windows": 31686,
+  "Horosa-Windows": 31852,
   "Moira_APP_MacOS_ARM": 245,
-  "horosa-skill": 16270
+  "horosa-skill": 16330
  },
- "downloads_total": 54516,
+ "downloads_total": 54753,
  "releases": {
   "Easy-SillyTavern": 5,
   "Horosa-Linux": 5,
@@ -30,7 +30,7 @@
   "Horace-Maxwell.github.io": 0,
   "Horosa-3D": 1,
   "Horosa-Linux": 0,
-  "Horosa-MacOS": 508,
+  "Horosa-MacOS": 509,
   "Horosa-PhoneAPP-Mac": 17,
   "Horosa-Web-Server": 2,
   "Horosa-Windows": 581,
@@ -44,7 +44,7 @@
   "factpack": 277,
   "fourth-love-encyclopedia": 39,
   "horosa-public-service": 0,
-  "horosa-skill": 737,
+  "horosa-skill": 738,
   "horosa-watch-site": 1,
   "horosa.org": 1,
   "logic-wiki": 0,
@@ -54,7 +54,7 @@
   "tartan-tickets": 0,
   "vp-vnp-lean-independent-verification": 0
  },
- "stars_total": 2525,
+ "stars_total": 2527,
  "versions": {
   "factpack": "0.10.0"
  }
