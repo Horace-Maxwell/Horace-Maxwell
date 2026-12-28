@@ -1,17 +1,17 @@
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg"><img src="./assets/name-light.svg" width="312" align="top" alt="Horace Dong. 2,997 contributions in the last 12 months, as of 2026-12-26."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg"><img src="./assets/name-light.svg" width="312" align="top" alt="Horace Dong. 3,025 contributions in the last 12 months, as of 2026-12-27."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cal-dark.svg"><img src="./assets/cal-light.svg" width="508" alt="Contribution calendar by day, DEC 2025 to DEC 2026."></picture>
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/made-dark.svg"><img src="./assets/made-light.svg" width="368" alt="Codebase: JavaScript 42%, Python 22%, Lean 4 19%. Lean 4 · third by code size."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/shipped-dark.svg"><img src="./assets/shipped-light.svg" width="403" alt="Totals: 435 releases, 54k+ installer downloads (one file per install), 2.5k stars."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/made-dark.svg"><img src="./assets/made-light.svg" width="368" alt="Codebase: JavaScript 46%, Python 21%, Lean 4 17%. Lean 4 · third by code size."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/shipped-dark.svg"><img src="./assets/shipped-light.svg" width="403" alt="Totals: 440 releases, 55k+ installer downloads (one file per install), 2.5k stars."></picture>
 </p>
 
 <table>
 <tr><th colspan="2" align="left">Agent tools</th></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/horosa-skill"><img src="./assets/thumb-horosa-skill.jpg" width="128" alt="horosa-skill output: a chart wheel and a Zi Wei chart"></a></td>
-<td><a href="https://github.com/Horace-Maxwell/horosa-skill"><b>horosa-skill</b></a><br>Offline MCP and CLI for 119 astrology and metaphysics techniques; 8,199 tests.<br><b>★ <!--n:stars:horosa-skill-->742<!--/n--></b> · <b><!--n:dl:horosa-skill-->16.4k<!--/n--></b>&nbsp;downloads · <b><!--n:rel:horosa-skill-->87<!--/n--></b>&nbsp;releases</td></tr>
+<td><a href="https://github.com/Horace-Maxwell/horosa-skill"><b>horosa-skill</b></a><br>Offline MCP and CLI for 119 astrology and metaphysics techniques; 8,199 tests.<br><b>★ <!--n:stars:horosa-skill-->743<!--/n--></b> · <b><!--n:dl:horosa-skill-->16.6k<!--/n--></b>&nbsp;downloads · <b><!--n:rel:horosa-skill-->87<!--/n--></b>&nbsp;releases</td></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/UI-Studio"><img src="./assets/thumb-ui-evaluator.jpg" width="128" alt="A UI-Studio audit with numbered red boxes"></a></td>
 <td><a href="https://github.com/Horace-Maxwell/UI-Studio"><b>UI-Studio</b></a><br>The whole UI and UX process for coding agents, with checks you can verify.</td></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/factpack"><img src="./assets/thumb-factpack.jpg" width="128" alt="FactPack's morning brief"></a></td>
@@ -22,7 +22,7 @@
 <td><a href="https://github.com/Horace-Maxwell/research-wiki-compiler"><b>research-wiki-compiler</b></a><br>Turns raw research material into a reviewable Markdown wiki on your own disk.<br><b>★ <!--n:stars:research-wiki-compiler-->80<!--/n--></b></td></tr>
 <tr><th colspan="2" align="left">Desktop and local software</th></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/Horosa-MacOS"><img src="./assets/thumb-horosa.jpg" width="128" alt="Horosa's Liu Ren board in gold and ink"></a></td>
-<td><a href="https://github.com/Horace-Maxwell/Horosa-MacOS"><b>Horosa (星阙)</b></a><br>Offline desktop app for macOS, Windows and Linux with 26 techniques and 60+ sub-schools, plus an Apple Watch app.<br><a href="https://github.com/Horace-Maxwell/Horosa-MacOS">macOS</a> <b>★ <!--n:stars:Horosa-MacOS-->509<!--/n--></b> · <a href="https://github.com/Horace-Maxwell/Horosa-Windows">Windows</a> <b>★ <!--n:stars:Horosa-Windows-->581<!--/n--></b> · <a href="https://github.com/Horace-Maxwell/Horosa-Linux">Linux (beta)</a> · <a href="https://apps.apple.com/app/id6812405168">Apple Watch</a> · <b><!--n:dl:Horosa-MacOS+Horosa-Windows+Horosa-Linux-->38.3k<!--/n--></b>&nbsp;downloads · <b><!--n:rel:Horosa-MacOS+Horosa-Windows+Horosa-Linux-->302<!--/n--></b>&nbsp;releases</td></tr>
+<td><a href="https://github.com/Horace-Maxwell/Horosa-MacOS"><b>Horosa (星阙)</b></a><br>Offline desktop app for macOS, Windows and Linux with 26 techniques and 60+ sub-schools, plus an Apple Watch app.<br><a href="https://github.com/Horace-Maxwell/Horosa-MacOS">macOS</a> <b>★ <!--n:stars:Horosa-MacOS-->510<!--/n--></b> · <a href="https://github.com/Horace-Maxwell/Horosa-Windows">Windows</a> <b>★ <!--n:stars:Horosa-Windows-->581<!--/n--></b> · <a href="https://github.com/Horace-Maxwell/Horosa-Linux">Linux (beta)</a> · <a href="https://apps.apple.com/app/id6812405168">Apple Watch</a> · <b><!--n:dl:Horosa-MacOS+Horosa-Windows+Horosa-Linux-->38.5k<!--/n--></b>&nbsp;downloads · <b><!--n:rel:Horosa-MacOS+Horosa-Windows+Horosa-Linux-->307<!--/n--></b>&nbsp;releases</td></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/Easy-SillyTavern"><img src="./assets/thumb-easy-sillytavern.jpg" width="128" alt="Easy-SillyTavern installing on a Mac, and its beer mug"></a></td>
 <td><a href="https://github.com/Horace-Maxwell/Easy-SillyTavern"><b>Easy-SillyTavern</b></a><br>One-line SillyTavern installer for Mac, Windows, Linux, and Android without Git or Node.js.<br><b>★ <!--n:stars:Easy-SillyTavern-->16<!--/n--></b></td></tr>
 <tr><td width="128"><a href="https://github.com/Horace-Maxwell/SillyTavern-Cardsmith"><img src="./assets/thumb-cardsmith.jpg" width="128" alt="A Cardsmith playtest report: 2 problems in the card, 8 checks passed"></a></td>
