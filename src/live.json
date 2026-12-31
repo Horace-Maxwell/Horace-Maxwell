@@ -1,14 +1,14 @@
 {
  "ai_wiki_topics": 1000,
  "downloads": {
-  "Horosa-Linux": 31,
-  "Horosa-MacOS": 6374,
+  "Horosa-Linux": 32,
+  "Horosa-MacOS": 6386,
   "Horosa-PhoneAPP-Mac": 46,
-  "Horosa-Windows": 32421,
-  "Moira_APP_MacOS_ARM": 255,
-  "horosa-skill": 16796
+  "Horosa-Windows": 32727,
+  "Moira_APP_MacOS_ARM": 258,
+  "horosa-skill": 17076
  },
- "downloads_total": 55923,
+ "downloads_total": 56525,
  "releases": {
   "Easy-SillyTavern": 5,
   "Horosa-Linux": 8,
@@ -44,7 +44,7 @@
   "factpack": 277,
   "fourth-love-encyclopedia": 40,
   "horosa-public-service": 0,
-  "horosa-skill": 744,
+  "horosa-skill": 783,
   "horosa-watch-site": 1,
   "horosa.org": 1,
   "logic-wiki": 0,
@@ -54,7 +54,7 @@
   "tartan-tickets": 0,
   "vp-vnp-lean-independent-verification": 0
  },
- "stars_total": 2537,
+ "stars_total": 2576,
  "versions": {
   "factpack": "0.10.0"
  }
